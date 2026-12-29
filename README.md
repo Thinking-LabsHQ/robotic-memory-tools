@@ -51,14 +51,14 @@ mode maps to a specific correction; the search converges in a handful of iterati
 
 ## Competitive margins across an ensemble
 
-Memories sharing question geometry compete. `rlmergeN.py` merges per-fact artifacts
+Memories sharing question geometry compete. `merge_ensemble.py` merges per-fact artifacts
 into one GGUF at calibrated per-fact scales; the automated margin search iterates
 scale configurations, scores behaviorally, and keeps the best — the process that
 produced the validated six-fact ensemble without human tuning.
 
 ## Lateral inhibition
 
-`inhibit2.py` implements competitive readout directly in the weights: pairwise
+`lateral_inhibit.py` implements competitive readout directly in the weights: pairwise
 negative cross-couplings between memory value directions in the FFN down columns.
 When one memory fires strongly, it actively suppresses the injection of its
 competitors — winner-take-all selection emerging from fixed inhibitory weights,
@@ -76,10 +76,26 @@ Measured results at seven facts:
 
 | File | Role |
 |---|---|
-| `repairloop.py` | write-verify-repair loop, rescaling, sparsification, byte-level strength measurement |
-| `rlmergeN.py` | N-fact ensemble merge at calibrated scales |
-| `inhibit2.py` | lateral inhibition in the weights |
-| `final14q.py` | production validation battery: 14-question transcript test |
+| `repair_loop.py` | write-verify-repair loop, rescaling, sparsification, byte-level strength measurement |
+| `merge_ensemble.py` | N-fact ensemble merge at calibrated scales |
+| `lateral_inhibit.py` | lateral inhibition in the weights |
+| `validate_ensemble.py` | production validation battery: 14-question transcript test |
+
+## Usage
+
+Each tool is a standalone script operating on GGUF artifacts produced by the
+visitor-runtime write machinery:
+
+```
+python3 validate_ensemble.py <model.gguf> [port] [outfile]   # scored 14-question transcript test
+python3 repair_loop.py                                        # write-verify-repair consolidation cycle
+python3 lateral_inhibit.py                                    # apply lateral inhibition to an artifact
+python3 merge_ensemble.py                                     # merge per-fact solos into one ensemble
+```
+
+`merge_ensemble.py` and `repair_loop.py` share machinery: the merge imports the
+repair loop's calibration and tensor-index helpers, so run them from the
+repository root.
 
 ## License
 

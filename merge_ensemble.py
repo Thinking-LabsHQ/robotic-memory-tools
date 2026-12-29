@@ -1,6 +1,12 @@
-import sys
-sys.path.insert(0,'/tmp')
-import repairloop as R
+"""N-fact ensemble merge: combines per-fact solo GGUF artifacts into one
+consolidated artifact at calibrated per-fact scales, with automated
+birth-strength measurement and normalization.
+
+Usage: imported by the repair loop; see mergeN() for the entry point.
+"""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import repair_loop as R
 import numpy as np, shutil
 from gguf import GGUFReader
 
