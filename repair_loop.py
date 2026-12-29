@@ -1,3 +1,4 @@
+import os
 """Write-verify-repair loop prototype: the PLL consolidation cycle automated.
 
 Loop per fact:
@@ -14,8 +15,8 @@ Scoring (fully automated):
 """
 import subprocess, os, time, urllib.request, json, sys, hashlib, shutil
 
-BASE='/home/ubuntu/robotic-lab/models/robotic1.gguf'
-BIN='/home/ubuntu/robotic-lab/visitor-runtime/runtime/llama-bin'
+BASE=os.path.expanduser('~/robotic-lab/models/robotic1.gguf')
+BIN=os.path.expanduser('~/robotic-lab/visitor-runtime/runtime/llama-bin')
 LOG=open('/tmp/repairloop-log.txt','w')
 def log(s):
     LOG.write(s+'\n'); LOG.flush(); print(s,flush=True)
@@ -111,7 +112,7 @@ def score(res):
     return 'MIXED'
 
 # merge piece: uses mx scripts machinery inline
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 import numpy as np
 from gguf import GGUFReader
 import struct

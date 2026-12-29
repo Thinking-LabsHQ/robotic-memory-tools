@@ -1,3 +1,4 @@
+import os
 """Production validation battery: boots the consolidated GGUF in llama-server
 and runs the 14-question transcript test (7 taught memories, 2 untaught
 controls, base-model integrity checks) and writes the scored transcript.
@@ -6,7 +7,7 @@ Usage: python3 validate_ensemble.py <model.gguf> [port] [outfile]
 Requires: a llama.cpp build with the visitor-runtime memory extensions.
 """
 import subprocess, os, time, urllib.request, json, sys, signal
-BIN='/home/ubuntu/robotic-lab/visitor-runtime/runtime/llama-bin'
+BIN=os.path.expanduser('~/robotic-lab/visitor-runtime/runtime/llama-bin')
 model=sys.argv[1]; port=int(sys.argv[2]) if len(sys.argv)>2 else 9020
 outfile=sys.argv[3] if len(sys.argv)>3 else '/tmp/final14-transcript.md'
 env=dict(os.environ); env['LD_LIBRARY_PATH']=BIN

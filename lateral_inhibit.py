@@ -1,8 +1,9 @@
+import os
 """vectorized lateral inhibition: read whole down tensors once, edit memory
 columns in memory, write once. eps scales PER-PAIR so total negative shift
 stays proportional regardless of fact count."""
 import sys
-sys.path.insert(0,'/home/ubuntu/robotic-lab/llama-src/gguf-py')
+sys.path.insert(0,os.path.expanduser('~/robotic-lab/llama-src/gguf-py'))
 import numpy as np
 from gguf import GGUFReader
 
